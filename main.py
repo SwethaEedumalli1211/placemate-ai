@@ -1,6 +1,5 @@
 
-from fastapi import FastAPI, UploadFile, File, Form, Depends, HTTPException, Security
-from fastapi.security.api_key import APIKeyHeader
+from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -10,10 +9,6 @@ import xgboost as xgb
 import uvicorn
 import re
 import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
 app = FastAPI(title="Student Placement Prediction API")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -33,14 +28,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-API_KEY = os.getenv("API_KEY", "default_dev_key")
-api_key_scheme = APIKeyHeader(name="x-api-key", auto_error=False)
-
-async def get_api_key(api_key: str = Security(api_key_scheme)):
-    if api_key == API_KEY:
-        return api_key
-    raise HTTPException(status_code=403, detail="Could not validate API Key")
-
 # Load ML Assets
 try:
     model = joblib.load("xgboost_placement_model.pkl")
@@ -51,7 +38,7 @@ except Exception as e:
     preprocessor = None
 
 @app.post("/predict")
-async def predict(data: dict, api_key: str = Depends(get_api_key)):
+async def predict(data: dict):
     if model is None or preprocessor is None:
         return {"error": "Model or Preprocessor files not found."}
 
