@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Jupyter notebooks output (keep .ipynb files but not checkpoints)
+.ipynb_checkpoints/
+
+# Temp files
+tunnel.py
+start_app.bat
+get_cf_url.py
