@@ -2,6 +2,8 @@
 
 PlaceMate AI is a student placement prediction suite with a FastAPI backend, a static frontend, and resume analysis features.
 
+Live site: [https://placemate-ai.onrender.com/](https://placemate-ai.onrender.com/)
+
 ## Features
 
 - Placement probability prediction
